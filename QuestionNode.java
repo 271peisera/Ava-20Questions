@@ -9,12 +9,18 @@ public class QuestionNode {
     QuestionNode no;
 
     // TODO 1A: Store text. A new node should start with no children.
-    public QuestionNode(String text) {
-        // YOUR CODE HERE
+    public QuestionNode(String t) {
+        text = t;
+        yes = null;
+        no = null;
     }
 
     // TODO 1B: Return true when this is an answer node (no children).
     public boolean isLeaf() {
-        return false; // REPLACE THIS LINE
+        return(yes == null && no == null);
+    }
+
+    public String getText(){
+        return text;
     }
 }
