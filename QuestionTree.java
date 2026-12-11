@@ -86,9 +86,20 @@ public class QuestionTree {
                 + newAnswer + " from " + oldLeaf.text + ": ");
         boolean newAnswerIsYes = yesTo("For " + newAnswer + ", is the answer YES");
 
+        QuestionNode newQuestion = new QuestionNode(question);
+        QuestionNode newNode = new QuestionNode(newAnswer);
+
+        if(newAnswerIsYes){
+            newQuestion.yes = newNode;
+            newQuestion.no = oldLeaf;
+        }
+        else{
+            newQuestion.no = newNode;
+            newQuestion.yes = oldLeaf;
+        }
         // YOUR CODE HERE: create the new answer leaf and question node,
         // attach both children in the correct order, return the question node.
-        return null; // REPLACE THIS LINE
+        return newQuestion;
     }
 
     // PROVIDED: restore a previous game from a preorder text file.
@@ -147,6 +158,31 @@ public class QuestionTree {
      */
     private void writeNode(PrintStream out, QuestionNode node) {
         // YOUR CODE HERE: iterative preorder using a stack.
+        Stack<QuestionNode> write = new Stack<QuestionNode>();
+        
+        if(node != null){
+            write.push(node);
+        }
+        while(!write.isEmpty()){
+            QuestionNode current = write.pop();
+            if(current.isLeaf()){
+                out.println("A:");
+                out.println(current.getText());
+            }
+            else{
+                out.println("Q:");
+                out.println(current.getText());
+                if(current.no != null){
+                    write.push(current.no);
+                }
+                if(current.yes != null){
+                    write.push(current.yes);
+                }
+            }
+            
+        }
+        
+
     }
 
     // OPTIONAL ENRICHMENT ONLY (not a complete 5-point extension):

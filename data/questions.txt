@@ -1,0 +1,26 @@
+Q:
+Is it alive?
+Q:
+Does it walk on 2 legs?
+A:
+A Person
+A:
+A Bear
+Q:
+Is it electronic?
+Q:
+Is your object handheld?
+A:
+A Phone
+A:
+A Computer
+Q:
+Is it used to carry liquid?
+Q:
+Is your object used to drink water?
+A:
+A Water Bottle
+A:
+A Bucket
+A:
+A Stapler
