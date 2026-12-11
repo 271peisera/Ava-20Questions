@@ -50,27 +50,28 @@ public class QuestionTree {
      *   IMPORTANT: When parent == null, replace root instead.
      */
     public void askQuestions() {
-        String choice = "";
-        boolean correct = false;
         QuestionNode current = root;
-        System.out.println(current.getText());
-        choice = console.nextLine();
-        if(choice.equals("NO")){
-            System.out.println(current.no.getText());
-            correct = console.nextBoolean();
+        QuestionNode parent = null;
+        boolean usedYes = false;
+
+        while (!current.isLeaf()) {
+            usedYes = yesTo(current.getText());
+            parent = current;
+            current = usedYes ? current.yes : current.no;
         }
-        else if(choice.equals("YES")){
-            System.out.println(current.yes.getText());
-            correct = console.nextBoolean();
-        }
-        if(correct){
+
+        if (yesTo("Is your object " + current.getText())) {
             System.out.println("I have correctly guessed your object!");
+        } else {
+            QuestionNode replacement = learn(current);
+            if (parent == null) {
+                root = replacement;
+            } else if (usedYes) {
+                parent.yes = replacement;
+            } else {
+                parent.no = replacement;
+            }
         }
-        else{
-            learn(current);
-            
-        }
-        
     }
 
     /**
