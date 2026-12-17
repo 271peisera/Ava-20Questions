@@ -66,6 +66,8 @@ Cosmetic changes or recursive saving alone do not earn the full 5 points.
 
 The extention I chose to complete was Persisted game analytics
 - record attempts, successful guesses, and questions per round in a separate file; show summaries across sessions.
+- This extension is meaningful because it allows players to track their performance and see how the game improves over time. It also provides insights into the game's learning process and how many questions are typically needed to guess correctly.
+- I added a new file called `GameAnalytics.java` to handle the recording and summarizing of game statistics. I changed the `QuestionMain.java` file to include calls to the analytics methods after each round. I tested this extension by playing multiple rounds of the game, checking that the statistics were correctly recorded and displayed at the end of each session.
 
 
 
@@ -79,3 +81,4 @@ provided starter code; AI-generated code and previously completed projects
 are not permitted.
 
 For lines 66-72 I used the built in AI to logic check my work and shorten the path I took to code this aspect of the game
+For lines 11-121 in GameAnalytics.java I used the built in AI to logic check my work and shorten the path I took to code this aspect of the game

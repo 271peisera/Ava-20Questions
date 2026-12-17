@@ -2,8 +2,16 @@ Q:
 Is it alive?
 Q:
 Does it walk on 2 legs?
+Q:
+Does your object speak?
 A:
 A Person
+A:
+A Kangaroo
+Q:
+Does your object move?
+A:
+Pine Tree
 A:
 A Bear
 Q:

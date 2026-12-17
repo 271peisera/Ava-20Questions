@@ -30,14 +30,29 @@ public class QuestionMain {
         }
 
         boolean again;
+        GameAnalytics analytics;
+        try {
+            analytics = new GameAnalytics();
+        } catch (FileNotFoundException e) {
+            analytics = null;
+        }
+        if (analytics == null) {
+            System.out.println("Warning: could not initialize game analytics.");
+        }
         do {
             System.out.println("\nThink of an object. I will try to guess it.");
-            game.askQuestions();
+            boolean successful = game.askQuestions();
+            if (analytics != null) {
+                analytics.recordAttempt(successful, game.getQuestionsThisRound());
+            }
             save(game, file);
             again = game.yesTo("Would you like to play again");
         } while (again);
 
         System.out.println("Thanks for playing!");
+        if (analytics != null) {
+            analytics.printSummary();
+        }
     }
 
     private static void save(QuestionTree game, File file) {

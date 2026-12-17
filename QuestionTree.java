@@ -10,6 +10,7 @@ import java.util.Stack;
 public class QuestionTree {
     private QuestionNode root;
     private final Scanner console;
+    private int questionsThisRound;
 
     public QuestionTree(Scanner console) {
         this.console = console;
@@ -49,19 +50,23 @@ public class QuestionTree {
      * - Replace the old leaf with the QuestionNode returned by learn.
      *   IMPORTANT: When parent == null, replace root instead.
      */
-    public void askQuestions() {
+    public boolean askQuestions() {
+        questionsThisRound = 0;
         QuestionNode current = root;
         QuestionNode parent = null;
         boolean usedYes = false;
 
         while (!current.isLeaf()) {
+            questionsThisRound++;
             usedYes = yesTo(current.getText());
             parent = current;
             current = usedYes ? current.yes : current.no;
         }
 
+        questionsThisRound++;
         if (yesTo("Is your object " + current.getText())) {
             System.out.println("I have correctly guessed your object!");
+            return true;
         } else {
             QuestionNode replacement = learn(current);
             if (parent == null) {
@@ -71,7 +76,12 @@ public class QuestionTree {
             } else {
                 parent.no = replacement;
             }
+            return false;
         }
+    }
+
+    public int getQuestionsThisRound() {
+        return questionsThisRound;
     }
 
     /**
